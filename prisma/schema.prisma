@@ -1,0 +1,58 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ClipboardItem {
+  id             String   @id @default(cuid())
+  content        String
+  contentType    String   // 'text', 'url', 'code', 'image', 'file'
+  contentSubtype String?  // Ex: 'python', 'javascript', 'png' etc.
+  timestamp      DateTime @default(now())
+  isPinned       Boolean  @default(false)
+  isFavorite     Boolean  @default(false)
+  tags           String?  // JSON array: ["travail", "urgent"]
+  usageCount     Int      @default(0)
+  lastUsed       DateTime?
+  fileSize       Int?     // Taille en bytes
+  previewText    String?  // Aperçu texte (premiers 200 chars)
+  metadata       String?  // JSON: infos supplémentaires
+
+  @@index([timestamp(desc)])
+  @@index([contentType])
+  @@index([isPinned(desc), timestamp(desc)])
+}
+
+model Snippet {
+  id          String   @id @default(cuid())
+  name        String
+  content     String
+  category    String   @default("Général")
+  shortcut    String?  // Ex: "ctrl+shift+1"
+  createdAt   DateTime @default(now())
+  usageCount  Int      @default(0)
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String   // JSON pour types complexes
+  updatedAt DateTime @updatedAt
+}
+
+model Tag {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  color     String   @default("#007ACC")
+  createdAt DateTime @default(now())
+}
