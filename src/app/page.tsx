@@ -1,8 +1,15 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Settings, Sun, Moon, Clipboard, FileText, Link2, Code2, Image, File, Star, Pin, Trash2, Copy, Edit, Tag, Clock, Download, Upload, LayoutTemplate, Plus } from 'lucide-react';
+import { Search, Settings, Sun, Moon, Clipboard, FileText, Link2, Code2, Image, File, Star, Pin, Trash2, Copy, Edit, Tag, Clock, Download, Upload, LayoutTemplate, Plus, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
@@ -37,6 +44,7 @@ export default function ClipboardManager() {
   const [items, setItems] = useState<ClipboardItem[]>([]);
   const [newItemContent, setNewItemContent] = useState('');
   const [snippetsOpen, setSnippetsOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   // Charger les données depuis l'API au démarrage
@@ -416,6 +424,15 @@ export default function ClipboardManager() {
             {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </Button>
           
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setAboutOpen(true)}
+            title="À propos"
+          >
+            <Info className="w-5 h-5" />
+          </Button>
+          
           <Button variant="ghost" size="icon" title="Paramètres">
             <Settings className="w-5 h-5" />
           </Button>
@@ -742,6 +759,48 @@ export default function ClipboardManager() {
 
       {/* Snippets Dialog */}
       <SnippetsDialog open={snippetsOpen} onOpenChange={setSnippetsOpen} />
+
+      {/* About Dialog */}
+      <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Clipboard className="w-6 h-6 text-primary" />
+              À propos
+            </DialogTitle>
+            <DialogDescription>
+              Gestionnaire d'Historique de Presse-papiers
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="text-sm space-y-2">
+              <p>
+                Une application moderne pour gérer et organiser votre historique de presse-papiers.
+              </p>
+              <p className="text-muted-foreground">
+                Fonctionnalités principales :
+              </p>
+              <ul className="list-disc list-inside text-muted-foreground space-y-1">
+                <li>Historique illimité</li>
+                <li>Filtrage et recherche avancée</li>
+                <li>Snippets avec variables dynamiques</li>
+                <li>Export/Import (JSON, CSV, TXT)</li>
+                <li>Thème clair/sombre</li>
+                <li>Épinglés et favoris</li>
+              </ul>
+            </div>
+            <Separator />
+            <div className="text-center">
+              <p className="text-sm font-medium">
+                © LIKEJUST 2026
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Tous droits réservés
+              </p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
